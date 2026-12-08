@@ -1,7 +1,7 @@
-import java.util.ArrayList;
-import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * CerealRunner2 - CSV File Parser
@@ -14,7 +14,8 @@ import java.io.FileNotFoundException;
 public class CerealRunner2 {
     // Declare your instance variable here
     // You need an ArrayList to store Cereal objects
-
+    private ArrayList<Cereal> cereals;
+    
 
 
     /**
@@ -34,9 +35,31 @@ public class CerealRunner2 {
      * 7. Handle FileNotFoundException with try-catch
      */
     public CerealRunner2() {
+        cereals = new ArrayList<>();
 
+        //error handling on our file-reading
+        try {
+            File f = new File("cerealSubset.csv");
+            Scanner s = new Scanner(f);
 
+            // loop as long as there is another line to read
+            while (s.hasNextLine()) {
+                String line = s.nextLine();
+                if (line.isBlank()) {
+                    continue;
+                }
+                
+                // split each row by its comma breaks
+                String[] row = line.split(",");
+                // insert each row into our cereals collection as a smart object
+                cereals.add( new Cereal(row[0], Integer.parseInt(row[1]), Integer.parseInt(row[2]), Integer.parseInt(row[3]), Double.parseDouble(row[4])) );
+            }
 
+            // clean up so our file reader can't be hacked
+            s.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("No file found");
+        }
 
     }
 
@@ -44,7 +67,7 @@ public class CerealRunner2 {
      * Getter method for the cereals ArrayList
      */
     public ArrayList<Cereal> getCereals() {
-        return null;  // Fix this
+        return cereals;  // Fix this
     }
 
     /**
@@ -52,9 +75,10 @@ public class CerealRunner2 {
      */
     public static void main(String[] args) {
         // Create a CerealRunner2 object
-
+        CerealRunner2 app = new CerealRunner2();
 
         // Print the number of records created
+        System.out.println(app.getCereals().size() + " records created.");
         // Should output: "76 records created."
 
 
