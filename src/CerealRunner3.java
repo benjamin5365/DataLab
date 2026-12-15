@@ -1,7 +1,7 @@
-import java.util.ArrayList;
-import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * CerealRunner3 - Data Analysis Methods
@@ -88,6 +88,72 @@ public class CerealRunner3 {
     public static double findNetCarbs(Cereal c) {
         return c.getCarbohydrates()-c.getFiber();
     }
+        /**
+     * Activity 4, Part A: Remove the impossible cereals
+     *
+     * Removes every cereal with more fiber than carbohydrates from the list,
+     * and returns how many it removed.
+     *
+     * Algorithm:
+     * 1. Start a count at 0
+     * 2. Loop through the list backward, from the last index down to 0
+     * 3. If a cereal's fiber is more than its carbohydrates, remove it
+     *    and add 1 to the count
+     * 4. Return the count
+     *
+     * Remember: Removing shifts every later cereal down one index. Walking
+     * forward skips the cereal after each one removed, and a for-each loop
+     * throws a ConcurrentModificationException.
+     *
+     * @return the number of cereals removed
+     */
+    public static int removeImpossible() {
+        int count = 0;
+
+        for(int i = cereals.size()-1; i > -1; i--) {
+            if (cereals.get(i).getFiber() > cereals.get(i).getCalories()) {
+                cereals.remove(i);
+                count++;
+            }
+        }
+        return count;  // Replace with your code
+    }
+        /**
+     * Activity 4, Part B: Average carbohydrates under a calorie limit
+     *
+     * Returns the average carbohydrates of the cereals with no more than
+     * maxCalories calories, or 0.0 if no cereal is that light.
+     *
+     * Algorithm:
+     * 1. Start a total and a count at 0
+     * 2. Loop through all cereals
+     * 3. If a cereal has no more than maxCalories calories, add its
+     *    carbohydrates to the total and 1 to the count
+     * 4. If the count is 0, return 0.0
+     * 5. Return the total divided by the count
+     *
+     * Remember: Divide by how many you kept, not by the list's size, and cast
+     * to (double) before dividing.
+     *
+     * @param maxCalories the most calories a cereal may have (inclusive)
+     * @return the average carbohydrates of the cereals kept, or 0.0 if none
+     */
+    public static double averageCarbs(int maxCalories) {
+        double total = 0;
+        int count = 0;
+
+        for (Cereal c: cereals) {
+            if (c.getCalories() <= maxCalories) {
+                total += c.getCarbohydrates();
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            return 0;
+        }
+        return (double)total/count;  // Replace with your code
+    }
 
     // ========================================================================
     // DO NOT EDIT BELOW THIS LINE
@@ -169,5 +235,7 @@ public class CerealRunner3 {
         System.out.println("\n--- Reflection Questions ---");
         System.out.println("1. Which cereal has negative net carbs? Why is this impossible?");
         System.out.println("2. What does this tell you about the quality of this data set?");
+
+        System.out.println(removeImpossible());
     }
 }
