@@ -65,7 +65,4 @@ public class Cereal {
         return this.name + " - Calories: " + calories + ", Fiber: " + fiber + "g, Carbs: " + "g, Serving " + cups + " cups";
     }
 
-
-
-
 }

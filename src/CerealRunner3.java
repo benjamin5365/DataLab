@@ -111,7 +111,7 @@ public class CerealRunner3 {
         int count = 0;
 
         for(int i = cereals.size()-1; i > -1; i--) {
-            if (cereals.get(i).getFiber() > cereals.get(i).getCalories()) {
+            if (cereals.get(i).getFiber() > cereals.get(i).getCarbohydrates()) {
                 cereals.remove(i);
                 count++;
             }
@@ -235,7 +235,5 @@ public class CerealRunner3 {
         System.out.println("\n--- Reflection Questions ---");
         System.out.println("1. Which cereal has negative net carbs? Why is this impossible?");
         System.out.println("2. What does this tell you about the quality of this data set?");
-
-        System.out.println(removeImpossible());
     }
 }
